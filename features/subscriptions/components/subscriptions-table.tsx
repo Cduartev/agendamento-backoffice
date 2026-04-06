@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import type { ColumnsType } from "antd/es/table";
+import { Button, Tag } from "antd";
+import { EntityTable } from "@/components/data-table/entity-table";
+import { StatusTag } from "@/components/data-table/status-tag";
+import { formatDateTime } from "@/lib/utils/format";
+
+type SubscriptionRow = Awaited<ReturnType<typeof import("@/server/queries/subscriptions").getSubscriptionsPage>>["data"][number];
+
+type SubscriptionsTableProps = {
+  rows: SubscriptionRow[];
+  count: number;
+  page: number;
+  pageSize: number;
+  searchValue?: string;
+  status?: string;
+  gateway?: string;
+};
+
+export function SubscriptionsTable(props: SubscriptionsTableProps) {
+  const columns: ColumnsType<SubscriptionRow> = [
+    {
+      title: "Empresa",
+      dataIndex: "business_name",
+      key: "business_name",
+      sorter: true,
+    },
+    {
+      title: "Gateway / preapproval",
+      key: "gateway",
+      render: (_, record) => `${record.gateway ?? "—"} • ${record.preapproval_id}`,
+    },
+    {
+      title: "Status",
+      dataIndex: "status",
+      key: "status",
+      render: (value) => <StatusTag value={value} />,
+    },
+    {
+      title: "Início",
+      dataIndex: "started_at",
+      key: "started_at",
+      sorter: true,
+      render: (value) => formatDateTime(value),
+    },
+    {
+      title: "Fim do período",
+      dataIndex: "current_period_end_at",
+      key: "current_period_end_at",
+      sorter: true,
+      render: (value) => formatDateTime(value),
+    },
+    {
+      title: "Cancelamento",
+      key: "cancel",
+      render: (_, record) =>
+        record.cancel_at_period_end ? <Tag color="orange">No fim do período</Tag> : record.cancel_requested_at ? <Tag color="gold">Solicitado</Tag> : "—",
+    },
+    {
+      title: "Ações",
+      key: "actions",
+      render: (_, record) => (
+        <Button type="link">
+          <Link href={`/businesses/${record.business_id}`}>Abrir empresa</Link>
+        </Button>
+      ),
+    },
+  ];
+
+  return (
+    <EntityTable
+      rowKey="subscription_id"
+      columns={columns}
+      data={props.rows}
+      total={props.count}
+      page={props.page}
+      pageSize={props.pageSize}
+      searchValue={props.searchValue}
+      searchPlaceholder="Buscar por empresa ou preapproval_id"
+      exportUrl={`/api/export/subscriptions?${new URLSearchParams({
+        ...(props.searchValue ? { q: props.searchValue } : {}),
+        ...(props.status ? { status: props.status } : {}),
+        ...(props.gateway ? { gateway: props.gateway } : {}),
+      }).toString()}`}
+      selectFilters={[
+        {
+          key: "status",
+          placeholder: "Status",
+          value: props.status,
+          options: [
+            { label: "Active", value: "active" },
+            { label: "Authorized", value: "authorized" },
+            { label: "Pending", value: "pending" },
+            { label: "Cancelled", value: "cancelled" },
+          ],
+        },
+        {
+          key: "gateway",
+          placeholder: "Gateway",
+          value: props.gateway,
+          options: [{ label: "Mercado Pago", value: "mercadopago" }],
+        },
+      ]}
+    />
+  );
+}
