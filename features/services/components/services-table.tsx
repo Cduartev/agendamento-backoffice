@@ -1,7 +1,6 @@
 "use client";
 
-import type { ColumnsType } from "antd/es/table";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { formatCurrency, formatDateTime } from "@/lib/utils/format";
 
 type ServiceRow = Awaited<ReturnType<typeof import("@/server/queries/services").getServicesPage>>["data"][number];
@@ -16,12 +15,12 @@ type ServicesTableProps = {
 };
 
 export function ServicesTable(props: ServicesTableProps) {
-  const columns: ColumnsType<ServiceRow> = [
-    { title: "Serviço", dataIndex: "service_name", key: "service_name", sorter: true },
+  const columns: EntityTableColumn<ServiceRow>[] = [
+    { title: "Servico", dataIndex: "service_name", key: "service_name", sorter: true },
     { title: "Empresa", dataIndex: "business_name", key: "business_name" },
-    { title: "Duração", dataIndex: "duration_minutes", key: "duration_minutes", sorter: true },
+    { title: "Duracao", dataIndex: "duration_minutes", key: "duration_minutes", sorter: true },
     {
-      title: "Preço",
+      title: "Preco",
       dataIndex: "price_cents",
       key: "price_cents",
       sorter: true,
@@ -31,7 +30,7 @@ export function ServicesTable(props: ServicesTableProps) {
       title: "Ativo?",
       dataIndex: "is_active",
       key: "is_active",
-      render: (value) => (value ? "Sim" : "Não"),
+      render: (value) => (value ? "Sim" : "Nao"),
     },
     { title: "Agendamentos", dataIndex: "total_appointments", key: "total_appointments", sorter: true },
     {
@@ -58,7 +57,7 @@ export function ServicesTable(props: ServicesTableProps) {
       page={props.page}
       pageSize={props.pageSize}
       searchValue={props.searchValue}
-      searchPlaceholder="Buscar por nome do serviço"
+      searchPlaceholder="Buscar por nome do servico"
       exportUrl={`/api/export/services${props.searchValue ? `?q=${encodeURIComponent(props.searchValue)}` : ""}`}
       selectFilters={[
         {

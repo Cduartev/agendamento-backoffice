@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers";
@@ -26,15 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      suppressHydrationWarning
-      className={`${manrope.variable} ${plexMono.variable} h-full antialiased`}
-    >
+    <html lang="pt-BR" className={`${manrope.variable} ${plexMono.variable} h-full antialiased`}>
       <body className="min-h-screen bg-background text-foreground">
-        <AntdRegistry>
-          <AppProviders>{children}</AppProviders>
-        </AntdRegistry>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { StatusTag } from "@/components/data-table/status-tag";
 import { formatCurrency, formatDateTime } from "@/lib/utils/format";
 
@@ -22,24 +20,20 @@ type PaymentsTableProps = {
 };
 
 export function PaymentsTable(props: PaymentsTableProps) {
-  const columns: ColumnsType<PaymentRow> = [
-    {
-      title: "Empresa",
-      dataIndex: "business_name",
-      key: "business_name",
-      sorter: true,
-    },
+  const columns: EntityTableColumn<PaymentRow>[] = [
+    { title: "Empresa", dataIndex: "business_name", key: "business_name", sorter: true },
     {
       title: "Gateway",
       dataIndex: "gateway",
       key: "gateway",
-      render: (_, record) => `${record.gateway ?? "—"}${record.gateway_payment_id ? ` • ${record.gateway_payment_id}` : ""}`,
+      render: (_, record) =>
+        `${record.gateway ?? "-"}${record.gateway_payment_id ? ` • ${record.gateway_payment_id}` : ""}`,
     },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
-      render: (value) => <StatusTag value={value} />,
+      render: (value) => <StatusTag value={String(value)} />,
     },
     {
       title: "Valor",
@@ -48,11 +42,7 @@ export function PaymentsTable(props: PaymentsTableProps) {
       sorter: true,
       render: (value, record) => formatCurrency(value, record.currency ?? "BRL"),
     },
-    {
-      title: "Método",
-      dataIndex: "payment_method",
-      key: "payment_method",
-    },
+    { title: "Metodo", dataIndex: "payment_method", key: "payment_method" },
     {
       title: "Vencimento",
       dataIndex: "due_at",
@@ -74,12 +64,15 @@ export function PaymentsTable(props: PaymentsTableProps) {
       render: (value) => value ?? "Sem plano",
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/businesses/${record.business_id}`}>Abrir empresa</Link>
-        </Button>
+        <Link
+          href={`/businesses/${record.business_id}`}
+          className="font-medium text-primary transition-colors hover:text-primary/80"
+        >
+          Abrir empresa
+        </Link>
       ),
     },
   ];
@@ -115,18 +108,18 @@ export function PaymentsTable(props: PaymentsTableProps) {
         },
         {
           key: "payment_method",
-          placeholder: "Método",
+          placeholder: "Metodo",
           value: props.paymentMethod,
           options: [
             { label: "Pix", value: "pix" },
-            { label: "Cartão de crédito", value: "credit_card" },
-            { label: "Cartão de débito", value: "debit_card" },
+            { label: "Cartao de credito", value: "credit_card" },
+            { label: "Cartao de debito", value: "debit_card" },
             { label: "Boleto", value: "boleto" },
           ],
         },
         {
           key: "billing_mode",
-          placeholder: "Modo de cobrança",
+          placeholder: "Modo de cobranca",
           value: props.billingMode,
           options: [
             { label: "Recorrente", value: "recurring" },

@@ -1,7 +1,6 @@
 "use client";
 
-import type { ColumnsType } from "antd/es/table";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { formatDateTime } from "@/lib/utils/format";
 
 type WebhookRow = Awaited<ReturnType<typeof import("@/server/queries/events").getWebhookEventsPage>>["data"][number];
@@ -19,7 +18,7 @@ export function WebhookEventsTable({
   pageSize: number;
   searchValue?: string;
 }) {
-  const columns: ColumnsType<WebhookRow> = [
+  const columns: EntityTableColumn<WebhookRow>[] = [
     { title: "Gateway", dataIndex: "gateway", key: "gateway" },
     { title: "Event ID", dataIndex: "event_id", key: "event_id" },
     { title: "Tipo", dataIndex: "type", key: "type" },

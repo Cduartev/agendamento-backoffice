@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button, Tag } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { Badge } from "@/components/ui/badge";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { formatDateTime, formatPercent } from "@/lib/utils/format";
 
 type ProfessionalRow = Awaited<ReturnType<typeof import("@/server/queries/professionals").getProfessionalsPage>>["data"][number];
@@ -18,7 +17,7 @@ type ProfessionalsTableProps = {
 };
 
 export function ProfessionalsTable(props: ProfessionalsTableProps) {
-  const columns: ColumnsType<ProfessionalRow> = [
+  const columns: EntityTableColumn<ProfessionalRow>[] = [
     {
       title: "Profissional",
       dataIndex: "professional_name",
@@ -29,7 +28,7 @@ export function ProfessionalsTable(props: ProfessionalsTableProps) {
           <Link href={`/professionals/${record.professional_id}`} className="font-medium text-primary">
             {record.professional_name}
           </Link>
-          <div className="text-xs text-slate-500">{record.email ?? "Sem e-mail"}</div>
+          <div className="mt-1 text-xs text-muted-foreground">{record.email ?? "Sem e-mail"}</div>
         </div>
       ),
     },
@@ -38,13 +37,13 @@ export function ProfessionalsTable(props: ProfessionalsTableProps) {
       title: "Status",
       dataIndex: "is_active",
       key: "is_active",
-      render: (value) => (value ? <Tag color="green">Ativo</Tag> : <Tag>Inativo</Tag>),
+      render: (value) => (value ? <Badge variant="success">Ativo</Badge> : <Badge variant="muted">Inativo</Badge>),
     },
-    { title: "Agendamentos/mês", dataIndex: "appointments_this_month", key: "appointments_this_month", sorter: true },
-    { title: "Concluídos", dataIndex: "completed_this_month", key: "completed_this_month" },
+    { title: "Agendamentos/mes", dataIndex: "appointments_this_month", key: "appointments_this_month", sorter: true },
+    { title: "Concluidos", dataIndex: "completed_this_month", key: "completed_this_month" },
     { title: "No-show", dataIndex: "no_show_this_month", key: "no_show_this_month" },
     {
-      title: "Ocupação",
+      title: "Ocupacao",
       dataIndex: "occupancy_rate",
       key: "occupancy_rate",
       render: (value) => formatPercent(value),
@@ -57,12 +56,15 @@ export function ProfessionalsTable(props: ProfessionalsTableProps) {
       render: (value) => formatDateTime(value),
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/professionals/${record.professional_id}`}>Detalhes</Link>
-        </Button>
+        <Link
+          href={`/professionals/${record.professional_id}`}
+          className="font-medium text-primary transition-colors hover:text-primary/80"
+        >
+          Detalhes
+        </Link>
       ),
     },
   ];

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button, Tag } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { Badge } from "@/components/ui/badge";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { formatDateTime } from "@/lib/utils/format";
 
 type AdminRow = Awaited<ReturnType<typeof import("@/server/queries/admins").getAdminsPage>>["data"][number];
@@ -19,7 +18,7 @@ type AdminsTableProps = {
 };
 
 export function AdminsTable(props: AdminsTableProps) {
-  const columns: ColumnsType<AdminRow> = [
+  const columns: EntityTableColumn<AdminRow>[] = [
     {
       title: "Admin",
       dataIndex: "name",
@@ -30,7 +29,7 @@ export function AdminsTable(props: AdminsTableProps) {
           <Link href={`/admins/${record.id}`} className="font-medium text-primary">
             {record.name}
           </Link>
-          <div className="text-xs text-slate-500">{record.email}</div>
+          <div className="mt-1 text-xs text-muted-foreground">{record.email}</div>
         </div>
       ),
     },
@@ -38,16 +37,16 @@ export function AdminsTable(props: AdminsTableProps) {
       title: "Role",
       dataIndex: "role",
       key: "role",
-      render: (value) => <Tag color="blue">{value}</Tag>,
+      render: (value) => <Badge variant="info">{String(value)}</Badge>,
     },
     {
       title: "Status",
       dataIndex: "is_active",
       key: "is_active",
-      render: (value) => (value ? <Tag color="green">Ativo</Tag> : <Tag>Inativo</Tag>),
+      render: (value) => (value ? <Badge variant="success">Ativo</Badge> : <Badge variant="muted">Inativo</Badge>),
     },
     {
-      title: "Último login",
+      title: "Ultimo login",
       dataIndex: "last_login_at",
       key: "last_login_at",
       sorter: true,
@@ -61,12 +60,12 @@ export function AdminsTable(props: AdminsTableProps) {
       render: (value) => formatDateTime(value),
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/admins/${record.id}`}>Detalhes</Link>
-        </Button>
+        <Link href={`/admins/${record.id}`} className="font-medium text-primary transition-colors hover:text-primary/80">
+          Detalhes
+        </Link>
       ),
     },
   ];

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button, Space, Tag } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { Badge } from "@/components/ui/badge";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { StatusTag } from "@/components/data-table/status-tag";
 import { formatCurrency, formatDateTime } from "@/lib/utils/format";
 
@@ -20,8 +19,15 @@ type BusinessesTableProps = {
   plan?: string;
 };
 
+function getRiskVariant(riskLevel: string) {
+  if (riskLevel === "critico") return "destructive";
+  if (riskLevel === "alto") return "warning";
+  if (riskLevel === "medio") return "secondary";
+  return "success";
+}
+
 export function BusinessesTable(props: BusinessesTableProps) {
-  const columns: ColumnsType<BusinessRow> = [
+  const columns: EntityTableColumn<BusinessRow>[] = [
     {
       title: "Empresa",
       dataIndex: "business_name",
@@ -32,7 +38,7 @@ export function BusinessesTable(props: BusinessesTableProps) {
           <Link href={`/businesses/${record.business_id}`} className="font-medium text-primary">
             {record.business_name}
           </Link>
-          <div className="text-xs text-slate-500">{record.business_slug}</div>
+          <div className="mt-1 text-xs text-muted-foreground">{record.business_slug}</div>
         </div>
       ),
     },
@@ -40,10 +46,10 @@ export function BusinessesTable(props: BusinessesTableProps) {
       title: "Billing",
       key: "billing_status",
       render: (_, record) => (
-        <Space direction="vertical" size={2}>
+        <div className="space-y-2">
           <StatusTag value={record.billing_status} />
-          <Tag>{record.billing_mode ?? "—"}</Tag>
-        </Space>
+          <Badge variant="outline">{record.billing_mode ?? "-"}</Badge>
+        </div>
       ),
     },
     {
@@ -64,13 +70,13 @@ export function BusinessesTable(props: BusinessesTableProps) {
       key: "total_professionals_active",
     },
     {
-      title: "Agendamentos/mês",
+      title: "Agendamentos/mes",
       dataIndex: "appointments_this_month",
       key: "appointments_this_month",
       sorter: true,
     },
     {
-      title: "Receita mês",
+      title: "Receita mes",
       dataIndex: "revenue_received_this_month_cents",
       key: "revenue_received_this_month_cents",
       sorter: true,
@@ -80,9 +86,9 @@ export function BusinessesTable(props: BusinessesTableProps) {
       title: "Risco",
       key: "risk",
       render: (_, record) => (
-        <Tag color={record.churn_risk_level === "critico" ? "red" : record.churn_risk_level === "alto" ? "orange" : record.churn_risk_level === "medio" ? "gold" : "green"}>
+        <Badge variant={getRiskVariant(record.churn_risk_level)}>
           {record.churn_risk_level.toUpperCase()} ({record.churn_risk_score})
-        </Tag>
+        </Badge>
       ),
     },
     {
@@ -93,13 +99,15 @@ export function BusinessesTable(props: BusinessesTableProps) {
       render: (value) => formatDateTime(value),
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
-      fixed: "right",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/businesses/${record.business_id}`}>Detalhes</Link>
-        </Button>
+        <Link
+          href={`/businesses/${record.business_id}`}
+          className="font-medium text-primary transition-colors hover:text-primary/80"
+        >
+          Detalhes
+        </Link>
       ),
     },
   ];
@@ -135,7 +143,7 @@ export function BusinessesTable(props: BusinessesTableProps) {
         },
         {
           key: "billing_mode",
-          placeholder: "Modo de cobrança",
+          placeholder: "Modo de cobranca",
           value: props.billingMode,
           options: [
             { label: "Recorrente", value: "recurring" },

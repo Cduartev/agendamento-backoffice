@@ -23,10 +23,10 @@ export default async function AdminsPage({
   });
 
   return (
-    <PageShell
-      title="Admins"
-      subtitle="Gestão administrativa do backoffice global com roles, status e último login."
-    >
+      <PageShell
+        title="Admins"
+        subtitle="Gestao administrativa da operacao Nexos com roles, status e ultimo login."
+      >
       <AdminsTable
         rows={data.data}
         count={data.count}

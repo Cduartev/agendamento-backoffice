@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { StatusTag } from "@/components/data-table/status-tag";
 import { formatDateTime } from "@/lib/utils/format";
 
@@ -19,7 +17,7 @@ type AppointmentsTableProps = {
 };
 
 export function AppointmentsTable(props: AppointmentsTableProps) {
-  const columns: ColumnsType<AppointmentRow> = [
+  const columns: EntityTableColumn<AppointmentRow>[] = [
     { title: "Empresa", dataIndex: "business_name", key: "business_name", sorter: true },
     {
       title: "Cliente",
@@ -31,14 +29,14 @@ export function AppointmentsTable(props: AppointmentsTableProps) {
           <Link href={`/appointments/${record.appointment_id}`} className="font-medium text-primary">
             {record.customer_name}
           </Link>
-          <div className="text-xs text-slate-500">{record.customer_phone}</div>
+          <div className="mt-1 text-xs text-muted-foreground">{record.customer_phone}</div>
         </div>
       ),
     },
     { title: "Profissional", dataIndex: "professional_name", key: "professional_name" },
-    { title: "Serviço", dataIndex: "service_names", key: "service_names" },
+    { title: "Servico", dataIndex: "service_names", key: "service_names" },
     {
-      title: "Início",
+      title: "Inicio",
       dataIndex: "start_datetime",
       key: "start_datetime",
       sorter: true,
@@ -55,7 +53,7 @@ export function AppointmentsTable(props: AppointmentsTableProps) {
       title: "Status",
       dataIndex: "status",
       key: "status",
-      render: (value) => <StatusTag value={value} />,
+      render: (value) => <StatusTag value={String(value)} />,
     },
     {
       title: "Lembrete",
@@ -64,12 +62,15 @@ export function AppointmentsTable(props: AppointmentsTableProps) {
       render: (value) => (value ? "Enviado" : "Pendente"),
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/appointments/${record.appointment_id}`}>Detalhes</Link>
-        </Button>
+        <Link
+          href={`/appointments/${record.appointment_id}`}
+          className="font-medium text-primary transition-colors hover:text-primary/80"
+        >
+          Detalhes
+        </Link>
       ),
     },
   ];

@@ -1,19 +1,13 @@
-import Link from "next/link";
-import { Button, Result } from "antd";
+import { ResultState } from "@/components/ui/result-state";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center p-6">
-      <Result
-        status="404"
-        title="Página não encontrada"
-        subTitle="O recurso solicitado não existe ou foi movido."
-        extra={
-          <Button type="primary">
-            <Link href="/dashboard">Voltar ao dashboard</Link>
-          </Button>
-        }
-      />
-    </div>
+    <ResultState
+      eyebrow="404"
+      title="Pagina nao encontrada"
+      description="O recurso solicitado nao existe, foi movido ou ainda nao esta disponivel neste backoffice."
+      actionHref="/dashboard"
+      actionLabel="Voltar ao dashboard"
+    />
   );
 }

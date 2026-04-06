@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ColumnsType } from "antd/es/table";
-import { Button } from "antd";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { StatusTag } from "@/components/data-table/status-tag";
 import { formatDateTime } from "@/lib/utils/format";
 
@@ -19,7 +17,7 @@ type SessionsTableProps = {
 };
 
 export function SessionsTable(props: SessionsTableProps) {
-  const columns: ColumnsType<SessionRow> = [
+  const columns: EntityTableColumn<SessionRow>[] = [
     { title: "Empresa", dataIndex: "business_name", key: "business_name", sorter: true },
     {
       title: "Cliente",
@@ -37,7 +35,7 @@ export function SessionsTable(props: SessionsTableProps) {
       title: "Status",
       dataIndex: "status",
       key: "status",
-      render: (value) => <StatusTag value={value} />,
+      render: (value) => <StatusTag value={String(value)} />,
     },
     {
       title: "Iniciada em",
@@ -61,12 +59,15 @@ export function SessionsTable(props: SessionsTableProps) {
       render: (value) => formatDateTime(value),
     },
     {
-      title: "Ações",
+      title: "Acoes",
       key: "actions",
       render: (_, record) => (
-        <Button type="link">
-          <Link href={`/sessions/${record.session_id}`}>Detalhes</Link>
-        </Button>
+        <Link
+          href={`/sessions/${record.session_id}`}
+          className="font-medium text-primary transition-colors hover:text-primary/80"
+        >
+          Detalhes
+        </Link>
       ),
     },
   ];

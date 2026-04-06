@@ -1,19 +1,15 @@
-import Link from "next/link";
-import { Button, Result } from "antd";
+import { ShieldOff } from "lucide-react";
+import { ResultState } from "@/components/ui/result-state";
 
 export default function ForbiddenPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center p-6">
-      <Result
-        status="403"
-        title="Acesso negado"
-        subTitle="Sua role administrativa não tem permissão para acessar este módulo."
-        extra={
-          <Button type="primary">
-            <Link href="/dashboard">Voltar ao dashboard</Link>
-          </Button>
-        }
-      />
-    </div>
+    <ResultState
+      eyebrow="403"
+      title="Acesso negado"
+      description="Sua role administrativa nao possui permissao para acessar este modulo."
+      icon={ShieldOff}
+      actionHref="/dashboard"
+      actionLabel="Voltar ao dashboard"
+    />
   );
 }

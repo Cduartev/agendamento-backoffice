@@ -1,6 +1,6 @@
 # Agendamento Backoffice
 
-Backoffice administrativo global separado do sistema principal, construído com `Next.js App Router`, `TypeScript`, `Tailwind`, `Ant Design Pro` e `Supabase`.
+Backoffice administrativo global separado do sistema principal, construído com `Next.js App Router`, `TypeScript`, `Tailwind`, `shadcn/ui style primitives` e `Supabase`.
 
 O objetivo deste projeto é dar ao dono da plataforma e à equipe interna uma visão operacional global sobre empresas, billing, clientes, profissionais, serviços, agendamentos, sessões, anamnese, webhooks e auditoria, sem reutilizar a autenticação do produto principal.
 
@@ -9,7 +9,7 @@ O objetivo deste projeto é dar ao dono da plataforma e à equipe interna uma vi
 - `Next.js 16` com `App Router`
 - `TypeScript`
 - `Tailwind CSS`
-- `Ant Design` + `@ant-design/pro-components`
+- `shadcn/ui` + componentes visuais proprios em `Tailwind`
 - `lucide-react`
 - `TanStack Table`
 - `React Hook Form` + `Zod`
@@ -43,7 +43,7 @@ Ele usa:
 
 ## Layout e UX
 
-O backoffice usa `Ant Design Pro` para uma interface mais corporativa:
+O backoffice usa uma base visual propria em `Tailwind + shadcn/ui` para uma interface mais corporativa:
 
 - sidebar recolhível
 - topbar
@@ -328,7 +328,7 @@ npm run check
 
 ## Observações de implementação
 
-- a UI foi estruturada com `Ant Design Pro` para um visual corporativo
+- a UI foi estruturada com `Tailwind + shadcn/ui` para um visual corporativo
 - os módulos de dados ficam em `server/queries`
 - o acesso ao Supabase fica centralizado em `lib/supabase`
 - autenticação, RBAC e auditoria ficam isolados da UI
@@ -342,3 +342,4 @@ npm run check
 - filas para jobs administrativos
 - testes E2E com Playwright
 - geração automática de types a partir do schema real em pipeline CI
+

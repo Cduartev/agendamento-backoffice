@@ -1,28 +1,31 @@
 "use client";
 
-import { Tag } from "antd";
+import { Badge } from "@/components/ui/badge";
+
+const variantMap: Record<
+  string,
+  "default" | "secondary" | "outline" | "success" | "warning" | "destructive" | "info" | "muted"
+> = {
+  active: "success",
+  trial: "info",
+  past_due: "warning",
+  canceled: "destructive",
+  cancelled: "destructive",
+  inactive: "muted",
+  pending: "warning",
+  processing: "warning",
+  confirmed: "info",
+  completed: "success",
+  denied: "destructive",
+  no_show: "destructive",
+  open: "info",
+  closed: "success",
+  sent: "success",
+  approved: "success",
+};
 
 export function StatusTag({ value }: { value: string | null | undefined }) {
   const normalized = (value ?? "unknown").toLowerCase();
 
-  const colorMap: Record<string, string> = {
-    active: "green",
-    trial: "blue",
-    past_due: "orange",
-    canceled: "red",
-    cancelled: "red",
-    inactive: "default",
-    pending: "gold",
-    processing: "gold",
-    confirmed: "cyan",
-    completed: "green",
-    denied: "red",
-    no_show: "volcano",
-    open: "blue",
-    closed: "green",
-    sent: "green",
-    approved: "green",
-  };
-
-  return <Tag color={colorMap[normalized] ?? "default"}>{(value ?? "unknown").toUpperCase()}</Tag>;
+  return <Badge variant={variantMap[normalized] ?? "outline"}>{(value ?? "unknown").toUpperCase()}</Badge>;
 }

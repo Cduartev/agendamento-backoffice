@@ -1,7 +1,6 @@
 "use client";
 
-import type { ColumnsType } from "antd/es/table";
-import { EntityTable } from "@/components/data-table/entity-table";
+import { EntityTable, type EntityTableColumn } from "@/components/data-table/entity-table";
 import { StatusTag } from "@/components/data-table/status-tag";
 import { formatDateTime } from "@/lib/utils/format";
 
@@ -20,12 +19,12 @@ export function BillingEmailEventsTable({
   pageSize: number;
   searchValue?: string;
 }) {
-  const columns: ColumnsType<EventRow> = [
+  const columns: EntityTableColumn<EventRow>[] = [
     { title: "Empresa", dataIndex: "business_name", key: "business_name" },
     { title: "Tipo", dataIndex: "event_type", key: "event_type" },
     { title: "Event key", dataIndex: "event_key", key: "event_key" },
-    { title: "Destinatário", dataIndex: "recipient_email", key: "recipient_email" },
-    { title: "Status", dataIndex: "status", key: "status", render: (value) => <StatusTag value={value} /> },
+    { title: "Destinatario", dataIndex: "recipient_email", key: "recipient_email" },
+    { title: "Status", dataIndex: "status", key: "status", render: (value) => <StatusTag value={String(value)} /> },
     { title: "Enviado em", dataIndex: "sent_at", key: "sent_at", render: (value) => formatDateTime(value) },
     { title: "Criado em", dataIndex: "created_at", key: "created_at", render: (value) => formatDateTime(value) },
   ];
